@@ -8,6 +8,7 @@ Thumbs.db
 .nova
 .zed
 *.swp
+/.vscode/
 
 # Env
 .env
@@ -15,3 +16,4 @@ Thumbs.db
 
 # Obsidian workspace state (local UI state, not shared config)
 docs/.obsidian/workspace*.json
+/.obsidian/

@@ -32,7 +32,8 @@ See [[03-Decisions/0001-go-vue-monorepo|ADR-0001]] for why this stack was chosen
 `internal/db` → `internal/handler/cards.go` → `GET/POST/DELETE /api/v1/cards` →
 `frontend/src/lib/api.ts` → `frontend/src/stores/cards.ts` → `HomeView.vue`.
 
-Use this as the template for adding new resources end-to-end.
+Use this as the template for adding new resources end-to-end. Functional behavior is
+specified in [[01-Requirements/FSD/FSD-0001-cards-reference-slice|FSD-0001]].
 
 ## Related
 

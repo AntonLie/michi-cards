@@ -1,6 +1,9 @@
 # michicards
 
-Monorepo for michicards.
+Inventory management system for a Trading Card Game (TCG) store — purchasing, stock,
+sales, profit, and business analytics. See
+[`docs/01-Requirements/PRD/PRD-0002-tcg-inventory-management.md`](docs/01-Requirements/PRD/PRD-0002-tcg-inventory-management.md)
+for product scope.
 
 ```
 michi-cards/
