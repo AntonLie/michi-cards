@@ -8,6 +8,7 @@ never edited after acceptance (superseding decisions get a new ADR that links ba
 | ID | Title | Status |
 | --- | --- | --- |
 | [[0001-go-vue-monorepo]] | Go + Vue monorepo, chi, sqlc + Postgres | Accepted |
+| [[0002-card-photo-capture-and-storage]] | Client-side auto-crop for card photos, object storage for images | Accepted |
 
 ## Related
 

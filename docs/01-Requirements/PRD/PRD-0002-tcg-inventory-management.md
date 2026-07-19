@@ -13,7 +13,7 @@ owner:
 | Author | |
 | Status | Draft |
 | Related BRD | [[BRD-0002-tcg-inventory-management]] |
-| Related FSD | _pending — see [[01-Requirements/FSD/00-Overview\|FSD Log]] for planned module specs_ |
+| Related FSD | [[FSD-0002-card-product-catalog]], [[FSD-0003-inventory-stock-management]] (more — see [[01-Requirements/FSD/00-Overview\|FSD Log]]) |
 
 ## Summary
 
@@ -44,8 +44,13 @@ business visibility.
 - External market price API integration (TCGPlayer/CardMarket/PriceCharting) — phase 2.
 - Online storefront / e-commerce / marketplace sync — phase 2/3.
 - Customer loyalty programs or marketing automation.
-- POS hardware integration (receipt printer, cash drawer, barcode scanner) — open
-  question, see below; not assumed in MVP scope.
+- POS hardware integration (receipt printer, cash drawer, barcode scanner) — not
+  assumed in MVP scope; software-only checkout screen.
+- AI-based card auto-identification from photos (PR-13) — MVP does auto-*crop* only
+  (detects the card frame and crops to it); identifying *which* card it is from the
+  image is a later phase. Staff still select the card from the catalog manually.
+- Sealed products splitting into individual packs — sealed and single-card stock are
+  always independent SKUs in MVP; a booster box is not "opened" into tracked packs.
 
 ## Target users / personas
 
@@ -64,6 +69,7 @@ business visibility.
 | US-4 | admin | view a profit and business analytics dashboard (best sellers, sales trends, margin) | I can make purchasing and pricing decisions | Must |
 | US-5 | admin | get alerted when stock runs low on an item | I can restock before selling out | Should |
 | US-6 | admin | control what staff accounts can see and do (e.g. hide cost/profit data) | sensitive financial data stays restricted | Should |
+| US-7 | staff | take/upload a photo of a physical single card, auto-cropped to the card frame, when adding it to stock | the system has accurate visual documentation of that specific card's current condition | Must |
 
 ## Features & requirements
 
@@ -77,9 +83,11 @@ business visibility.
 | PR-6 | Low-stock alerts | Notify admin when an item's stock falls below a threshold | Should |
 | PR-7 | User & role management | Admin vs. staff roles, with restricted access to cost/profit data for staff | Should |
 | PR-8 | Barcode/SKU lookup | Fast item lookup at checkout via barcode or SKU search | Could |
+| PR-12 | Card photo capture with auto-crop | Capture/upload a photo of a physical single card; client auto-detects the card frame and crops to it before upload | Must |
 | PR-9 | Multi-location support | Track stock across multiple store locations | Won't (MVP) |
 | PR-10 | External market price integration | Pull reference prices from TCGPlayer/CardMarket/etc. | Won't (MVP) |
 | PR-11 | Online storefront / marketplace sync | Public storefront or sync to marketplaces | Won't (MVP) |
+| PR-13 | AI card auto-identification | Identify card name/set/rarity automatically from a photo | Won't (MVP) |
 
 ## Assumptions & dependencies
 
@@ -89,24 +97,26 @@ business visibility.
 - Web-based system, requires internet connectivity.
 - Two roles assumed for MVP: Admin and Staff. Additional roles (e.g. Manager) are an
   open question, not yet confirmed.
+- **Tracking granularity:** single cards are tracked as individual physical units (one
+  row per physical card — own photo, condition, cost basis, in-stock/sold status).
+  Sealed products are tracked as aggregate stock counts per product (no per-unit photo).
+- **Condition scale:** single cards use the standard TCG grading scale — Near Mint (NM),
+  Lightly Played (LP), Moderately Played (MP), Heavily Played (HP), Damaged (DMG).
+- **Price history:** no dedicated price-history table for MVP — purchase and sale
+  transaction records inherently capture price-at-a-point-in-time, which is sufficient
+  for trend analytics (PR-5).
+- Single currency (IDR) assumed.
 
 ## Open questions
 
-- Does the MVP need POS hardware integration (receipt printer, cash drawer, barcode
-  scanner), or is it purely back-office recording with a simple checkout screen?
-- What condition/grading scale should single cards use (standard NM/LP/MP/HP/DMG, or a
-  custom scale)?
-- Should sealed products support splitting (e.g. a booster box opened into individual
-  packs tracked separately in stock), or are sealed and single-card stock always
-  independent SKUs?
-- Single currency (IDR) assumed — confirm no multi-currency requirement.
-- Is sale/cost price history needed for deeper analytics (e.g. price-over-time trends),
-  or is current price sufficient for MVP?
+- Additional roles beyond Admin/Staff (e.g. Manager) — not yet confirmed, default is
+  two roles for MVP.
 
 ## Release plan
 
 - **Phase 1 (MVP):** PR-1 through PR-5 (catalog, stock, purchasing, sales, core
-  analytics), single location, manual pricing. PR-6/PR-7 as stretch if time allows.
+  analytics) and PR-12 (card photo capture with auto-crop), single location, manual
+  pricing. PR-6/PR-7 as stretch if time allows.
 - **Phase 2:** Multi-location support, low-stock alerts/role management if not in MVP,
   external market price API integration.
 - **Phase 3:** Online storefront / marketplace sync.
